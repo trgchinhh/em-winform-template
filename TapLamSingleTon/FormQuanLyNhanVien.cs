@@ -240,7 +240,6 @@ namespace TapLamSingleTon
 				);
 				Xoagiatrisaukhithanhcong();
 			}
-			LuuVaNapFile.LuuFile(quanlynhanvien.Danhsachnhanvien, LuuVaNapFile.tenfile_danhsachnhanvien);
 		}
 
 		private void btn_timkiem_Click(object sender, EventArgs e) {
