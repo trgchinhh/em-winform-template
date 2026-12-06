@@ -11,6 +11,8 @@ Gồm nhiều thành phần cơ bản cấu thành như:
 - datetimepicker
 - chart
 
+Connect SQL Server dùng chứa dữ liệu  
+
 ![Ảnh](img/demo.png)
 
 ## Tác giả
