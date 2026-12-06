@@ -1,11 +1,13 @@
+using System.Threading.Tasks;
 using System.Windows.Forms.DataVisualization.Charting;
 
 namespace TapLamSingleTon
 {
-	public partial class Form1 : Form {
+	public partial class FormQuanLyNhanVien : Form {
 		Quanlynhanvien quanlynhanvien = new Quanlynhanvien();
+		bool dangkhoitaobot = false;
 
-		public Form1() {
+		public FormQuanLyNhanVien() {
 			InitializeComponent();
 			Datradiobuttonmacdinh();
 			Hienthidanhsach(quanlynhanvien.Danhsachnhanvien);
@@ -66,7 +68,7 @@ namespace TapLamSingleTon
 		}
 
 		private string Layquytacsapxep() {
-			if(rdbtn_sapxepxuoi.Checked) {
+			if (rdbtn_sapxepxuoi.Checked) {
 				return "Xuôi";
 			}
 			return "Ngược";
@@ -376,17 +378,17 @@ namespace TapLamSingleTon
 			area.AxisX.LabelStyle.Interval = 1;
 			area.AxisX.IsLabelAutoFit = false;
 			area.AxisX.IsReversed = true;
-			area.AxisX.LabelStyle.Font = font10;     
-			area.AxisY.LabelStyle.Font = font10;     
+			area.AxisX.LabelStyle.Font = font10;
+			area.AxisY.LabelStyle.Font = font10;
 			area.AxisY.Minimum = 0;
 			area.AxisY.Title = "Số lượng nhân viên";
-			area.AxisY.TitleFont = font10;           
+			area.AxisY.TitleFont = font10;
 			area.AxisY.MajorGrid.LineColor = Color.LightGray;
 			Series series = new Series("Số lượng") {
 				ChartType = SeriesChartType.Bar,
 				IsValueShownAsLabel = true,
 				IsXValueIndexed = true,
-				Font = font10dam                     
+				Font = font10dam
 			};
 			series["PointWidth"] = "0.6";
 			Color[] bangmau = {
@@ -439,6 +441,16 @@ namespace TapLamSingleTon
 			string quytac = Layquytacsapxep();
 			quanlynhanvien.Sapxep(sapxeptheo, quytac);
 			Hienthidanhsach(quanlynhanvien.Danhsachnhanvien);
+		}
+
+		private void btn_luudulieu_Click(object sender, EventArgs e) {
+			quanlynhanvien.Luudulieu();
+			MessageBox.Show(
+				"Lưu dữ liệu thành công",
+				"Thông báo",
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information
+			);
 		}
 	}
 }

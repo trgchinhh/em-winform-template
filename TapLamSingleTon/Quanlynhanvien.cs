@@ -12,7 +12,7 @@ namespace TapLamSingleTon {
 		public Quanlynhanvien() {
 			this.danhsachnhanvien = new Dictionary<string, NhanVien>();
 			this.danhsachnhanvienbixoa = new Dictionary<string, NhanVien>();
-			NapFileTatCa();
+			LuuVaNapSQL.Napdulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
 		}
 
 		public Quanlynhanvien(Dictionary<string, NhanVien> danhsachnhanvien, Dictionary<string, NhanVien> danhsachnhanvienbixoa) {
@@ -28,6 +28,10 @@ namespace TapLamSingleTon {
 		public Dictionary<string, NhanVien> Danhsachnhanvienbixoa {
 			get { return this.danhsachnhanvienbixoa; }
 			set { this.danhsachnhanvienbixoa = value; }
+		}
+
+		public void Luudulieu() {
+			LuuVaNapSQL.Luudulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
 		}
 
 		private bool DaTonTaiTrongDS(string ma) {
@@ -82,16 +86,6 @@ namespace TapLamSingleTon {
 			return danhsachlocnhanvien;
 		}
 
-		private void NapFileTatCa() {
-			LuuVaNapFile.NapFile(this.danhsachnhanvien, LuuVaNapFile.tenfile_danhsachnhanvien);
-			LuuVaNapFile.NapFile(this.danhsachnhanvienbixoa, LuuVaNapFile.tenfile_danhsachnhanvienbixoa);
-		}
-
-		private void LuuFileTatCa() {
-			LuuVaNapFile.LuuFile(this.danhsachnhanvien, LuuVaNapFile.tenfile_danhsachnhanvien);
-			LuuVaNapFile.LuuFile(this.danhsachnhanvienbixoa, LuuVaNapFile.tenfile_danhsachnhanvienbixoa);
-		}
-
 		public int DemTheoGioiTinh(string gioitinh) {
 			int dem = 0;
 			foreach(NhanVien nv in this.danhsachnhanvien.Values) {
@@ -129,7 +123,6 @@ namespace TapLamSingleTon {
 				return false;
 			}
 			this.danhsachnhanvien.Add(nhanvienmoi.Maso, nhanvienmoi);
-			LuuFileTatCa();
 			return true;
 		}
 
@@ -139,7 +132,6 @@ namespace TapLamSingleTon {
 			}
 			this.danhsachnhanvienbixoa.Add(mamuonxoa, this.danhsachnhanvien[mamuonxoa]);
 			this.danhsachnhanvien.Remove(mamuonxoa);
-			LuuFileTatCa();
 			return true;
 		}
 
@@ -148,7 +140,6 @@ namespace TapLamSingleTon {
 				return false;
 			}
 			this.danhsachnhanvien[nhanviencothongtinmoi.Maso] = nhanviencothongtinmoi;
-			LuuFileTatCa();
 			return true;	
 		}
 
@@ -170,7 +161,6 @@ namespace TapLamSingleTon {
 			}
 			this.danhsachnhanvien.Add(mamuonkhoiphuc, this.danhsachnhanvienbixoa[mamuonkhoiphuc]);
 			this.danhsachnhanvienbixoa.Remove(mamuonkhoiphuc);
-			LuuFileTatCa();
 			return true;
 		}
 
@@ -200,7 +190,6 @@ namespace TapLamSingleTon {
 				danhsach.Reverse();
 			}
 			this.danhsachnhanvien = danhsach.ToDictionary(nv => nv.Maso, nv => nv);
-			LuuFileTatCa();
 			return true;
 		}
 	}
