@@ -1,6 +1,6 @@
 ﻿namespace TapLamSingleTon
 {
-    partial class Form1
+    partial class FormQuanLyNhanVien
     {
         /// <summary>
         ///  Required designer variable.
@@ -77,6 +77,7 @@
 			groupBox8 = new GroupBox();
 			rdbtn_sapxepnguoc = new RadioButton();
 			rdbtn_sapxepxuoi = new RadioButton();
+			btn_luudulieu = new Button();
 			groupBox1.SuspendLayout();
 			groupBox2.SuspendLayout();
 			groupBox3.SuspendLayout();
@@ -111,7 +112,7 @@
 			// label3
 			// 
 			label3.AutoSize = true;
-			label3.Location = new Point(40, 151);
+			label3.Location = new Point(41, 143);
 			label3.Name = "label3";
 			label3.Size = new Size(49, 20);
 			label3.TabIndex = 2;
@@ -120,7 +121,7 @@
 			// label4
 			// 
 			label4.AutoSize = true;
-			label4.Location = new Point(40, 204);
+			label4.Location = new Point(40, 184);
 			label4.Name = "label4";
 			label4.Size = new Size(74, 20);
 			label4.TabIndex = 3;
@@ -129,7 +130,7 @@
 			// label5
 			// 
 			label5.AutoSize = true;
-			label5.Location = new Point(40, 260);
+			label5.Location = new Point(40, 228);
 			label5.Name = "label5";
 			label5.Size = new Size(51, 20);
 			label5.TabIndex = 4;
@@ -138,7 +139,7 @@
 			// label6
 			// 
 			label6.AutoSize = true;
-			label6.Location = new Point(41, 313);
+			label6.Location = new Point(40, 269);
 			label6.Name = "label6";
 			label6.Size = new Size(55, 20);
 			label6.TabIndex = 5;
@@ -153,28 +154,28 @@
 			// 
 			// txt_maso
 			// 
-			txt_maso.Location = new Point(148, 144);
+			txt_maso.Location = new Point(148, 136);
 			txt_maso.Name = "txt_maso";
 			txt_maso.Size = new Size(250, 27);
 			txt_maso.TabIndex = 7;
 			// 
 			// txt_luong
 			// 
-			txt_luong.Location = new Point(148, 253);
+			txt_luong.Location = new Point(148, 221);
 			txt_luong.Name = "txt_luong";
 			txt_luong.Size = new Size(250, 27);
 			txt_luong.TabIndex = 9;
 			// 
 			// txt_diachi
 			// 
-			txt_diachi.Location = new Point(148, 306);
+			txt_diachi.Location = new Point(148, 262);
 			txt_diachi.Name = "txt_diachi";
 			txt_diachi.Size = new Size(250, 27);
 			txt_diachi.TabIndex = 10;
 			// 
 			// dtp_ngaysinh
 			// 
-			dtp_ngaysinh.Location = new Point(148, 199);
+			dtp_ngaysinh.Location = new Point(148, 177);
 			dtp_ngaysinh.Name = "dtp_ngaysinh";
 			dtp_ngaysinh.Size = new Size(250, 27);
 			dtp_ngaysinh.TabIndex = 11;
@@ -346,9 +347,9 @@
 			// btn_thoat
 			// 
 			btn_thoat.BackColor = Color.FromArgb(255, 128, 128);
-			btn_thoat.Location = new Point(1213, 725);
+			btn_thoat.Location = new Point(1190, 725);
 			btn_thoat.Name = "btn_thoat";
-			btn_thoat.Size = new Size(94, 35);
+			btn_thoat.Size = new Size(138, 35);
 			btn_thoat.TabIndex = 5;
 			btn_thoat.Text = "Thoát";
 			btn_thoat.UseVisualStyleBackColor = false;
@@ -356,12 +357,13 @@
 			// 
 			// btn_xemdanhsach
 			// 
+			btn_xemdanhsach.BackColor = Color.FromArgb(128, 255, 128);
 			btn_xemdanhsach.Location = new Point(597, 297);
 			btn_xemdanhsach.Name = "btn_xemdanhsach";
 			btn_xemdanhsach.Size = new Size(241, 36);
 			btn_xemdanhsach.TabIndex = 6;
 			btn_xemdanhsach.Text = "Xem danh sách";
-			btn_xemdanhsach.UseVisualStyleBackColor = true;
+			btn_xemdanhsach.UseVisualStyleBackColor = false;
 			btn_xemdanhsach.Click += btn_xemdanhsach_Click;
 			// 
 			// btn_xemdanhsachdaxoa
@@ -580,11 +582,23 @@
 			rdbtn_sapxepxuoi.Text = "Xuôi";
 			rdbtn_sapxepxuoi.UseVisualStyleBackColor = true;
 			// 
-			// Form1
+			// btn_luudulieu
+			// 
+			btn_luudulieu.BackColor = Color.DodgerBlue;
+			btn_luudulieu.Location = new Point(1190, 673);
+			btn_luudulieu.Name = "btn_luudulieu";
+			btn_luudulieu.Size = new Size(138, 35);
+			btn_luudulieu.TabIndex = 21;
+			btn_luudulieu.Text = "Lưu dữ liệu";
+			btn_luudulieu.UseVisualStyleBackColor = false;
+			btn_luudulieu.Click += btn_luudulieu_Click;
+			// 
+			// FormQuanLyNhanVien
 			// 
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(1367, 782);
+			Controls.Add(btn_luudulieu);
 			Controls.Add(groupBox8);
 			Controls.Add(btn_thoat);
 			Controls.Add(groupBox7);
@@ -608,7 +622,7 @@
 			Controls.Add(label1);
 			Controls.Add(groupBox4);
 			Controls.Add(groupBox3);
-			Name = "Form1";
+			Name = "FormQuanLyNhanVien";
 			Text = "Quản lý nhân viên ";
 			groupBox1.ResumeLayout(false);
 			groupBox1.PerformLayout();
@@ -679,5 +693,6 @@
 		private GroupBox groupBox8;
 		private RadioButton rdbtn_sapxepnguoc;
 		private RadioButton rdbtn_sapxepxuoi;
+		private Button btn_luudulieu;
 	}
 }
