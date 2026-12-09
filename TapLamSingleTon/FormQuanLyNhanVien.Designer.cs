@@ -595,8 +595,10 @@
 			// 
 			// FormQuanLyNhanVien
 			// 
+			AcceptButton = btn_luudulieu;
 			AutoScaleDimensions = new SizeF(8F, 20F);
 			AutoScaleMode = AutoScaleMode.Font;
+			CancelButton = btn_thoat;
 			ClientSize = new Size(1367, 782);
 			Controls.Add(btn_luudulieu);
 			Controls.Add(groupBox8);
