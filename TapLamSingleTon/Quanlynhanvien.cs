@@ -12,7 +12,7 @@ namespace TapLamSingleTon {
 		public Quanlynhanvien() {
 			this.danhsachnhanvien = new Dictionary<string, NhanVien>();
 			this.danhsachnhanvienbixoa = new Dictionary<string, NhanVien>();
-			LuuVaNapSQL.Napdulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
+			LuuVaNapSQLite.Napdulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
 		}
 
 		public Quanlynhanvien(Dictionary<string, NhanVien> danhsachnhanvien, Dictionary<string, NhanVien> danhsachnhanvienbixoa) {
@@ -31,7 +31,7 @@ namespace TapLamSingleTon {
 		}
 
 		public void Luudulieu() {
-			LuuVaNapSQL.Luudulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
+			LuuVaNapSQLite.Luudulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
 		}
 
 		private bool DaTonTaiTrongDS(string ma) {
