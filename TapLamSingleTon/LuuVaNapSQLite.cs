@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
+using Microsoft.VisualBasic;
 
 namespace TapLamSingleTon {
 	internal class LuuVaNapSQLite {
@@ -57,6 +58,12 @@ namespace TapLamSingleTon {
 				lenhsqlite = new SqliteCommand(lenh, ketnoi);
 				lenhsqlite.ExecuteNonQuery();
 			}
+			MessageBox.Show(
+				$"Thông tin kết nối: {ketnoi}",
+				"Thông báo",
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information
+			);
 			return ketnoi;
 		}
 
