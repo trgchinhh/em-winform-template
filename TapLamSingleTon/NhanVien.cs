@@ -17,7 +17,7 @@ namespace TapLamSingleTon {
 		public NhanVien() {
 			this.hoten = null;
 			this.maso = null;
-			this.ngaysinh = DateTime.Now;
+			this.ngaysinh = DateTime.Now.Date;
 			this.gioitinh = null;
 			this.loainhanvien = null;
 			this.diachi = null;
@@ -27,7 +27,7 @@ namespace TapLamSingleTon {
 		public NhanVien(string hoten, string maso, DateTime ngaysinh, string gioitinh, string loainhanvien, string diachi, double luong) {
 			this.hoten = hoten;
 			this.maso = maso;
-			this.ngaysinh = ngaysinh;
+			this.ngaysinh = ngaysinh.Date;
 			this.gioitinh = gioitinh;
 			this.loainhanvien = loainhanvien;
 			this.diachi = diachi;
@@ -46,7 +46,7 @@ namespace TapLamSingleTon {
 
 		public DateTime Ngaysinh {
 			get { return this.ngaysinh; }
-			set { this.ngaysinh = value; }
+			set { this.ngaysinh = value.Date; }
 		}
 
 		public string Gioitinh {
