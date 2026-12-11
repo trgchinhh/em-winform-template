@@ -443,7 +443,7 @@ namespace TapLamSingleTon
 		}
 
 		private void btn_luudulieu_Click(object sender, EventArgs e) {
-			quanlynhanvien.Luudulieu();
+			//quanlynhanvien.Luudulieu();
 			MessageBox.Show(
 				"Lưu dữ liệu thành công",
 				"Thông báo",

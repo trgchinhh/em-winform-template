@@ -12,7 +12,14 @@ namespace TapLamSingleTon {
 		public Quanlynhanvien() {
 			this.danhsachnhanvien = new Dictionary<string, NhanVien>();
 			this.danhsachnhanvienbixoa = new Dictionary<string, NhanVien>();
-			LuuVaNapSQLite.Napdulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
+			if(LuuVaNapSQLite.Napdulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa)) {
+				MessageBox.Show(
+					"Đã nạp dữ liệu thành công",
+					"Thông báo",
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Information
+				);
+			}
 		}
 
 		public Quanlynhanvien(Dictionary<string, NhanVien> danhsachnhanvien, Dictionary<string, NhanVien> danhsachnhanvienbixoa) {
@@ -28,10 +35,6 @@ namespace TapLamSingleTon {
 		public Dictionary<string, NhanVien> Danhsachnhanvienbixoa {
 			get { return this.danhsachnhanvienbixoa; }
 			set { this.danhsachnhanvienbixoa = value; }
-		}
-
-		public void Luudulieu() {
-			LuuVaNapSQLite.Luudulieu(this.danhsachnhanvien, this.danhsachnhanvienbixoa);
 		}
 
 		private bool DaTonTaiTrongDS(string ma) {
@@ -123,7 +126,7 @@ namespace TapLamSingleTon {
 				return false;
 			}
 			this.danhsachnhanvien.Add(nhanvienmoi.Maso, nhanvienmoi);
-			return true;
+			return LuuVaNapSQLite.Them(nhanvienmoi);
 		}
 
 		public bool Xoa(string mamuonxoa) {
@@ -132,7 +135,7 @@ namespace TapLamSingleTon {
 			}
 			this.danhsachnhanvienbixoa.Add(mamuonxoa, this.danhsachnhanvien[mamuonxoa]);
 			this.danhsachnhanvien.Remove(mamuonxoa);
-			return true;
+			return LuuVaNapSQLite.Xoa(mamuonxoa);
 		}
 
 		public bool Sua(NhanVien nhanviencothongtinmoi) {
@@ -140,15 +143,14 @@ namespace TapLamSingleTon {
 				return false;
 			}
 			this.danhsachnhanvien[nhanviencothongtinmoi.Maso] = nhanviencothongtinmoi;
-			return true;	
+			return LuuVaNapSQLite.Sua(nhanviencothongtinmoi);
 		}
 
 		public Dictionary<string, NhanVien> Timkiem(string macantim) {
 			if (!DaTonTaiTrongDS(macantim)) {
 				return null;
 			}
-			Dictionary<string, NhanVien> danhsachcantim = new();
-			danhsachcantim.Add(macantim, this.danhsachnhanvien[macantim]);
+			Dictionary<string, NhanVien> danhsachcantim = LuuVaNapSQLite.Timkiem(macantim);
 			return danhsachcantim;			
 		}
 
@@ -161,7 +163,7 @@ namespace TapLamSingleTon {
 			}
 			this.danhsachnhanvien.Add(mamuonkhoiphuc, this.danhsachnhanvienbixoa[mamuonkhoiphuc]);
 			this.danhsachnhanvienbixoa.Remove(mamuonkhoiphuc);
-			return true;
+			return LuuVaNapSQLite.Khoiphuc(mamuonkhoiphuc);		
 		}
 
 		public bool Sapxep(string sapxeptheo, string kieusapxep) {

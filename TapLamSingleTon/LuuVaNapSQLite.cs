@@ -58,74 +58,147 @@ namespace TapLamSingleTon {
 				lenhsqlite = new SqliteCommand(lenh, ketnoi);
 				lenhsqlite.ExecuteNonQuery();
 			}
-			MessageBox.Show(
-				$"Thông tin kết nối: {ketnoi}",
-				"Thông báo",
-				MessageBoxButtons.OK,
-				MessageBoxIcon.Information
-			);
 			return ketnoi;
 		}
 
-		public static void Luudulieu(Dictionary<string, NhanVien> Danhsachnhanvien,
-									 Dictionary<string, NhanVien> Danhsachnhanvienbixoa) {
+		private static void Hienthiloi(string loi) {
+			MessageBox.Show(
+				$"Lỗi: {loi}",
+				"Thông báo",
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Error
+			);
+		}
+
+		public static bool Them(NhanVien nv) {
 			SqliteConnection ketnoi = Ketnoi();
 			try {
-				string lenh = "DELETE FROM NhanVien";
-				SqliteCommand lenhsqlite = new SqliteCommand(lenh, ketnoi);
-				lenhsqlite.ExecuteNonQuery();
-				foreach(NhanVien nv in Danhsachnhanvien.Values) {
-					lenh = @"INSERT INTO NhanVien
-							(Hoten, Maso, Ngaysinh, Gioitinh, Loainhanvien, Diachi, Luong, Bixoa)
-							VALUES
-							(@hoten, @maso, @ngaysinh, @gioitinh, @loainhanvien, @diachi, @luong, @bixoa)";
-					lenhsqlite = new SqliteCommand(lenh, ketnoi);
-					lenhsqlite.Parameters.AddWithValue("@hoten", nv.Hoten);
-					lenhsqlite.Parameters.AddWithValue("@maso", nv.Maso);
-					lenhsqlite.Parameters.AddWithValue("ngaysinh", nv.Ngaysinh);
-					lenhsqlite.Parameters.AddWithValue("gioitinh", nv.Gioitinh);
-					lenhsqlite.Parameters.AddWithValue("@loainhanvien", nv.Loainhanvien);
-					lenhsqlite.Parameters.AddWithValue("@diachi", nv.Diachi);
-					lenhsqlite.Parameters.AddWithValue("@luong", nv.Luong);
-					lenhsqlite.Parameters.AddWithValue("@bixoa", false);
-					lenhsqlite.ExecuteNonQuery();
-				}
-				foreach (NhanVien nv in Danhsachnhanvienbixoa.Values) {
-					lenh = @"INSERT INTO NhanVien
-							(Hoten, Maso, Ngaysinh, Gioitinh, Loainhanvien, Diachi, Luong, Bixoa)
-							VALUES
-							(@hoten, @maso, @ngaysinh, @gioitinh, @loainhanvien, @diachi, @luong, @bixoa)";
-					lenhsqlite = new SqliteCommand(lenh, ketnoi);
-					lenhsqlite.Parameters.AddWithValue("@hoten", nv.Hoten);
-					lenhsqlite.Parameters.AddWithValue("@maso", nv.Maso);
-					lenhsqlite.Parameters.AddWithValue("ngaysinh", nv.Ngaysinh);
-					lenhsqlite.Parameters.AddWithValue("gioitinh", nv.Gioitinh);
-					lenhsqlite.Parameters.AddWithValue("@loainhanvien", nv.Loainhanvien);
-					lenhsqlite.Parameters.AddWithValue("@diachi", nv.Diachi);
-					lenhsqlite.Parameters.AddWithValue("@luong", nv.Luong);
-					lenhsqlite.Parameters.AddWithValue("@bixoa", true);
-					lenhsqlite.ExecuteNonQuery();
-				}
+				string lenh = @"INSERT INTO NhanVien
+								(Hoten, Maso, Ngaysinh, Gioitinh, Loainhanvien, Diachi, Luong, Bixoa)
+								VALUES
+								(@hoten, @maso, @ngaysinh, @gioitinh, @loainhanvien, @diachi, @luong, @bixoa)";
+				SqliteCommand lenhsql = new SqliteCommand(lenh, ketnoi);
+				lenhsql.Parameters.AddWithValue("@hoten", nv.Hoten);
+				lenhsql.Parameters.AddWithValue("@maso", nv.Maso);
+				lenhsql.Parameters.AddWithValue("@ngaysinh", nv.Ngaysinh);
+				lenhsql.Parameters.AddWithValue("@gioitinh", nv.Gioitinh);
+				lenhsql.Parameters.AddWithValue("@loainhanvien", nv.Loainhanvien);
+				lenhsql.Parameters.AddWithValue("@diachi", nv.Diachi);
+				lenhsql.Parameters.AddWithValue("@luong", nv.Luong);
+				lenhsql.Parameters.AddWithValue("@bixoa", 0);
+				return lenhsql.ExecuteNonQuery() > 0;
 			} catch(Exception err) {
-				MessageBox.Show(
-					$"Lỗi: {err.Message}",
-					"Thông báo",
-					MessageBoxButtons.OK,
-					MessageBoxIcon.Error
-				);
+				Hienthiloi(err.Message);
+				return false;
 			} finally {
 				ketnoi.Close();
 			}
 		}
 
-		public static void Napdulieu(Dictionary<string, NhanVien> Danhsachnhanvien,
-									 Dictionary<string, NhanVien> Danhsachnhanvienbixoa) {
+		public static bool Xoa(string maso) {
+			SqliteConnection ketnoi = Ketnoi();
+			try {
+				string lenh = @"UPDATE NhanVien SET Bixoa = 1
+								WHERE Maso = @maso";
+				SqliteCommand lenhsql = new SqliteCommand(lenh, ketnoi);
+				lenhsql.Parameters.AddWithValue("@maso", maso);
+				return lenhsql.ExecuteNonQuery() > 0;
+			} catch(Exception err) {
+				Hienthiloi(err.Message);
+				return false;
+			} finally {
+				ketnoi.Close();
+			}
+		}
+
+		public static bool Sua(NhanVien nvmoi) {
+			SqliteConnection ketnoi = Ketnoi();
+			try {
+				string lenh = @"UPDATE NhanVien SET 
+							Hoten=@hoten, 
+							Ngaysinh=@ngaysinh, 
+							Gioitinh=@gioitinh, 
+							Loainhanvien=@loainhanvien, 
+							Diachi=@diachi,
+							Luong=@luong
+							WHERE Maso=@maso";
+				SqliteCommand lenhsql = new SqliteCommand(lenh, ketnoi);
+				lenhsql.Parameters.AddWithValue("@hoten", nvmoi.Hoten);
+				lenhsql.Parameters.AddWithValue("@maso", nvmoi.Maso);
+				lenhsql.Parameters.AddWithValue("@ngaysinh", nvmoi.Ngaysinh);
+				lenhsql.Parameters.AddWithValue("@gioitinh", nvmoi.Gioitinh);
+				lenhsql.Parameters.AddWithValue("@loainhanvien", nvmoi.Loainhanvien);
+				lenhsql.Parameters.AddWithValue("@diachi", nvmoi.Diachi);
+				lenhsql.Parameters.AddWithValue("@luong", nvmoi.Luong);
+				return lenhsql.ExecuteNonQuery() > 0;
+			} catch(Exception err) {
+				Hienthiloi(err.Message);
+				return false;
+			} finally {
+				ketnoi.Close();
+			}
+		}
+
+		public static Dictionary<string, NhanVien> Timkiem(string maso) {
 			SqliteConnection ketnoi = Ketnoi();
 			SqliteDataReader docdulieu = null;
 			try {
-				string lenh = @"SELECT * FROM NhanVien";
-				SqliteCommand lenhsqlite = new SqliteCommand(lenh, ketnoi);
-				docdulieu = lenhsqlite.ExecuteReader();
+				Dictionary<string, NhanVien> danhsachcantim = new();
+				string lenh = @"SELECT * FROM NhanVien
+								WHERE Maso=@maso";
+				SqliteCommand lenhsql = new SqliteCommand(lenh, ketnoi);
+				lenhsql.Parameters.AddWithValue("@maso", maso);
+				docdulieu = lenhsql.ExecuteReader();
+				while (docdulieu.Read()) {
+					if(Convert.ToInt64(docdulieu[7]) == 1) {
+						break;
+					}
+					NhanVien nv = new NhanVien(
+						docdulieu[0].ToString(),
+						docdulieu[1].ToString(),
+						Convert.ToDateTime(docdulieu[2].ToString()),
+						docdulieu[3].ToString(),
+						docdulieu[4].ToString(),
+						docdulieu[5].ToString(),
+						Convert.ToDouble(docdulieu[6].ToString())
+					);	
+					danhsachcantim.Add(nv.Maso, nv);
+				}
+				return danhsachcantim;
+			} catch(Exception err) {
+				Hienthiloi(err.Message);
+				return null;
+			} finally {
+				ketnoi.Close();
+			}
+		}
+
+		public static bool Khoiphuc(string maso) {
+			SqliteConnection ketnoi = Ketnoi();
+			try {
+				string lenh = @"UPDATE NhanVien SET Bixoa=0
+								WHERE Maso=@maso";
+				SqliteCommand lenhsql = new SqliteCommand(lenh, ketnoi);
+				lenhsql.Parameters.AddWithValue("@maso", maso);
+				return lenhsql.ExecuteNonQuery() > 0;
+			} catch(Exception err) {
+				Hienthiloi(err.Message);
+				return false;
+			} finally {
+				ketnoi.Close();
+			}
+		}
+
+		public static bool Napdulieu(Dictionary<string, NhanVien> Danhsachnhanvien,
+									Dictionary<string, NhanVien> Danhsachnhanvienbixoa) {
+			SqliteConnection ketnoi = Ketnoi();
+			SqliteDataReader docdulieu = null;
+			try {
+				string lenh = "SELECT * FROM NhanVien";
+				SqliteCommand lenhsql = new SqliteCommand(lenh, ketnoi);
+				docdulieu = lenhsql.ExecuteReader();
+				Danhsachnhanvien.Clear();
+				Danhsachnhanvienbixoa.Clear();
 				while (docdulieu.Read()) {
 					NhanVien nv = new NhanVien(
 						docdulieu[0].ToString(),
@@ -136,23 +209,20 @@ namespace TapLamSingleTon {
 						docdulieu[5].ToString(),
 						Convert.ToDouble(docdulieu[6].ToString())
 					);
-					if (Convert.ToInt64(docdulieu[7].ToString()) == 1) {
-						Danhsachnhanvienbixoa.Add(nv.Maso, nv);
-					} else {
+					if(Convert.ToInt64(docdulieu[7].ToString()) == 0) {
 						Danhsachnhanvien.Add(nv.Maso, nv);
+					} else {
+						Danhsachnhanvienbixoa.Add(nv.Maso, nv);
 					}
-				} 
+				}
+				return true;
 			} catch(Exception err) {
-				MessageBox.Show(
-					$"Lỗi: {err.Message}",
-					"Thông báo",
-					MessageBoxButtons.OK,
-					MessageBoxIcon.Error
-				);
+				Hienthiloi(err.Message);
+				return false;
 			} finally {
 				docdulieu.Close();
 				ketnoi.Close();
-			}	
+			}
 		}
 	}
 }
